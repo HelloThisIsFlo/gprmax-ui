@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import tempfile
 import os
 import shutil
@@ -223,8 +225,13 @@ async def simulate(request: Request):
         with open(in_path, "w") as f:
             f.write(in_text)
 
-        from gprMax.gprMax import api
-        api(in_path, n=1, geometry_only=False)
+        result = subprocess.run(
+            [sys.executable, "-c",
+             f"from gprMax.gprMax import api; api('{in_path}', n=1, geometry_only=False)"],
+            capture_output=True, text=True, timeout=120,
+        )
+        if result.returncode != 0:
+            return JSONResponse({"error": result.stderr[-500:]}, status_code=500)
 
         out_path = os.path.join(tmpdir, "scenario.out")
         import h5py
