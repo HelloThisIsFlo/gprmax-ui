@@ -1,0 +1,6 @@
+_gprmax_src/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.github/

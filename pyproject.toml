@@ -1,0 +1,20 @@
+[project]
+name = "gprmax-ui"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "cython>=3.2.4",
+    "fastapi>=0.136.1",
+    "h5py>=3.16.0",
+    "jinja2>=3.1.6",
+    "numpy>=2.4.4",
+    "setuptools>=82.0.1",
+    "uvicorn>=0.46.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+]

@@ -1,0 +1,537 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #1a1a2e;
+    --panel-bg: #16213e;
+    --canvas-bg: #0f0f23;
+    --border: #2a2a4a;
+    --text: #e0e0e0;
+    --text-dim: #8888aa;
+    --cyan: #00d4ff;
+    --orange: #ff6b35;
+    --red: #e94560;
+    --green: #53d769;
+    --ground: #8b6914;
+    --accent: #00d4ff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: var(--panel-bg);
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.toolbar-left, .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.app-title h1 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+}
+
+.app-title .subtitle {
+    font-size: 10px;
+    color: var(--text-dim);
+    display: block;
+}
+
+.tool-group {
+    display: flex;
+    gap: 4px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.tool-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tool-btn:hover {
+    color: var(--text);
+    background: var(--panel-bg);
+}
+
+.tool-btn.active {
+    color: var(--cyan);
+    background: var(--panel-bg);
+    border-color: var(--cyan);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.control-group label {
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+select, input[type="number"] {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: inherit;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: var(--cyan);
+}
+
+input[type="number"] {
+    width: 80px;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.btn-danger:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.btn-small {
+    padding: 3px 8px;
+    font-size: 11px;
+}
+
+.panels {
+    display: grid;
+    grid-template-columns: 1fr 280px 320px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.panel:last-child {
+    border-right: none;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--panel-bg);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+}
+
+.canvas-container {
+    flex: 1;
+    background: var(--canvas-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+#scene-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+}
+
+.domain-controls {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.domain-controls label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-dim);
+}
+
+.domain-controls input {
+    width: 60px;
+    padding: 2px 4px;
+    font-size: 11px;
+}
+
+.waveform-panel {
+    min-width: 280px;
+}
+
+.waveform-controls {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 11px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.waveform-controls label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dim);
+}
+
+.waveform-controls select {
+    flex: 1;
+}
+
+.waveform-controls input[type="range"] {
+    flex: 1;
+    accent-color: var(--cyan);
+}
+
+.waveform-controls input[type="number"] {
+    width: 90px;
+}
+
+.waveform-plots {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--canvas-bg);
+}
+
+.waveform-plots canvas {
+    flex: 1;
+    width: 100%;
+    display: block;
+}
+
+#time-canvas {
+    border-bottom: 1px solid var(--border);
+}
+
+.file-panel {
+    min-width: 300px;
+}
+
+.file-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.file-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--canvas-bg);
+    position: relative;
+}
+
+#file-output {
+    padding: 12px;
+    font-family: "SF Mono", "Fira Code", "JetBrains Mono", monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: var(--text);
+}
+
+.file-notes {
+    padding: 12px;
+    font-size: 12px;
+    color: var(--orange);
+    font-style: italic;
+    white-space: pre-line;
+}
+
+.cmd-keyword {
+    color: var(--cyan);
+}
+
+.cmd-value {
+    color: var(--text);
+}
+
+.cmd-comment {
+    color: var(--text-dim);
+}
+
+.btn-simulate {
+    background: rgba(0, 212, 255, 0.1);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    font-weight: 600;
+}
+
+.btn-simulate:hover {
+    background: rgba(0, 212, 255, 0.2);
+}
+
+.btn-simulate.btn-running {
+    animation: pulse-glow 1s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.btn-simulate.btn-error {
+    border-color: var(--red);
+    color: var(--red);
+    background: rgba(233, 69, 96, 0.1);
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 4px rgba(0, 212, 255, 0.3); }
+    50% { box-shadow: 0 0 12px rgba(0, 212, 255, 0.6); }
+}
+
+.ascan-panel {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--cyan);
+    flex-shrink: 0;
+}
+
+.ascan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    background: var(--panel-bg);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--cyan);
+}
+
+.ascan-canvas-container {
+    height: 220px;
+    background: var(--canvas-bg);
+}
+
+#ascan-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--canvas-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3a3a5a;
+}
+
+/* --- Collapse toggle (waveform panel, mobile only) --- */
+
+.collapse-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 8px;
+}
+
+/* --- Tablet breakpoint (600–899px) --- */
+
+@media (max-width: 899px) {
+    .tool-btn, .btn, select, input {
+        touch-action: manipulation;
+    }
+
+    .panels {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .canvas-panel {
+        grid-column: 1 / -1;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .toolbar-right {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+/* --- Phone breakpoint (<600px) --- */
+
+@media (max-width: 599px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+        padding: 6px 8px;
+        gap: 6px;
+    }
+
+    .toolbar-left {
+        gap: 8px;
+    }
+
+    .toolbar-right {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .app-title h1 {
+        font-size: 12px;
+    }
+
+    .app-title .subtitle {
+        display: none;
+    }
+
+    .control-group select {
+        max-width: 130px;
+    }
+
+    .panels {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+
+    .panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .panel:last-child {
+        border-bottom: none;
+    }
+
+    .panel-header {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .domain-controls {
+        flex-wrap: wrap;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .domain-controls input {
+        width: 50px;
+    }
+
+    .canvas-container {
+        min-height: 60vw;
+        max-height: 70vh;
+    }
+
+    /* Waveform panel: collapsed by default on phone */
+    .collapse-toggle {
+        display: inline-block;
+    }
+
+    .waveform-panel .waveform-controls,
+    .waveform-panel .waveform-plots {
+        display: none;
+    }
+
+    .waveform-panel.expanded .waveform-controls {
+        display: flex;
+    }
+
+    .waveform-panel.expanded .waveform-plots {
+        display: flex;
+    }
+
+    .file-content {
+        max-height: 150px;
+    }
+
+    .file-notes {
+        display: none;
+    }
+
+    .ascan-canvas-container {
+        height: 180px;
+    }
+
+    .btn-simulate {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}
