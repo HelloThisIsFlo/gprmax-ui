@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN pip install --no-cache-dir numpy cython setuptools
 
 RUN git clone --depth 1 https://github.com/gprMax/gprMax.git /tmp/gprmax && \
+    sed -i "s/-march=native/-march=x86-64/g" /tmp/gprmax/setup.py && \
     pip install --no-build-isolation --no-cache-dir /tmp/gprmax && \
     rm -rf /tmp/gprmax
 
