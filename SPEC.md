@@ -498,14 +498,14 @@ Returns plain text — the generated `.in` file content.
 ```bash
 # From the gprmax-ui/ directory:
 uv run main.py
-# Opens at http://localhost:8000
+# Opens at http://localhost:8001
 ```
 
 The `main.py` should start uvicorn programmatically:
 ```python
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8001)
 ```
 
 ---

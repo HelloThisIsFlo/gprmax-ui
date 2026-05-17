@@ -16,7 +16,7 @@ spec:
         - name: gprmax-ui
           image: ghcr.io/hellothisisflo/gprmax-ui:latest
           ports:
-            - containerPort: 8000
+            - containerPort: 8001
           resources:
             requests:
               cpu: 100m
@@ -28,13 +28,13 @@ spec:
           readinessProbe:
             httpGet:
               path: /health
-              port: 8000
+              port: 8001
             initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health
-              port: 8000
+              port: 8001
             initialDelaySeconds: 10
             periodSeconds: 30
 ---
@@ -48,4 +48,4 @@ spec:
     app: gprmax-ui
   ports:
     - port: 80
-      targetPort: 8000
+      targetPort: 8001
